@@ -6,6 +6,6 @@ across tissues and cell types, and of the EMBER-predicted genetic interaction ma
 It is a static site: `index.html` plus the data files in `data/`. There is no build step; any static file
 server will run it locally, for example `python -m http.server`.
 
-- Paper: <https://www.biorxiv.org/content/10.64898/2026.10.28.762655v2>
+- Paper: <https://doi.org/10.64898/2026.10.28.762655>
 - Code: <https://github.com/ma-compbio-lab/EMBER>
 - Data: <https://huggingface.co/datasets/NickDST/EMBER-data>
