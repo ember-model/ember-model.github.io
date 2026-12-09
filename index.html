@@ -95,11 +95,14 @@ a { color: inherit; }
 .btn:active { transform: scale(.98); }
 .btn svg { width: 18px; height: 18px; transition: transform .18s ease; }
 .btn[disabled] { opacity: .45; cursor: progress; }
+.landing .claim { font-size: 17px; line-height: 1.5; color: var(--text-2); max-width: 40ch; margin-top: 8px; text-wrap: balance; }
+.landing .byline { font-size: 13px; line-height: 1; color: var(--text-3); max-width: none; }
+.landing .byline i { font-style: normal; color: var(--text-3); margin: 0 6px; }
 .explore .landing { opacity: 0; transform: translateX(24px); pointer-events: none; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .landing > * { animation: fadeUp .6s ease both; }
 .landing > :nth-child(2) { animation-delay: .08s; } .landing > :nth-child(3) { animation-delay: .18s; }
-.landing > :nth-child(4) { animation-delay: .28s; } .landing > :nth-child(5) { animation-delay: .38s; }
+.landing > :nth-child(4) { animation-delay: .28s; } .landing > :nth-child(5) { animation-delay: .38s; } .landing > :nth-child(6) { animation-delay: .46s; }
 
 /* explorer panel */
 .panel { position: absolute; left: 24px; top: 88px; width: var(--panel-w); max-height: calc(100% - 112px); overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 0 12px 12px 12px; box-shadow: var(--shadow-float); padding: 28px; display: flex; flex-direction: column; gap: 24px; z-index: 4; opacity: 0; transform: translateX(-16px); pointer-events: none; transition: opacity .4s ease, transform .5s ease; }
@@ -206,9 +209,10 @@ a.link-btn { text-decoration: underline; }
   .explore .views { top: calc(54% - 40px); }
   .nav { padding: 14px 16px; }
   .nav-links { gap: 18px; }
-  .landing { top: auto; width: 100%; padding: 0 20px 40px; gap: 16px; justify-content: flex-end; }
+  .landing { top: auto; width: 100%; padding: 56px 20px 40px; gap: 16px; justify-content: flex-end; background: linear-gradient(to bottom, rgba(255,255,255,0), var(--bg) 56px); }
   .landing h1 { font-size: clamp(30px, 8.4vw, 42px); max-width: 17ch; }
   .landing p { font-size: 16px; }
+  .landing .claim { font-size: 15px; margin-top: 2px; }
   .panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; height: 46%; max-height: none; padding: 20px; gap: 18px; transform: translateY(16px); }
   .controls { right: 12px; top: 64px; bottom: auto; }
   .controls .hint, .controls .legend { display: none; }
@@ -240,12 +244,14 @@ a.link-btn { text-decoration: underline; }
 </div>
 
 <section class="landing" id="landing">
-  <div class="overline">Gene Atlas</div>
+  <div class="overline">Contextualized Gene Atlas</div>
   <h1><span>EMBER:</span><br>Contextualized functional gene representations</h1>
   <p>Explore the <b>latent space</b> of <b>20K genes</b> across <b>tissues and cell types</b>.</p>
   <button class="btn" id="go" type="button" disabled>Explore
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </button>
+  <p class="claim">Predictors trained on these representations can generalize to perturbations and contexts not seen in training.</p>
+  <p class="byline">Nicholas Ho <i>&middot;</i> Eric Xing <i>&middot;</i> Jian Ma</p>
 </section>
 
 <aside class="panel" id="panel" aria-label="Context">
@@ -281,7 +287,7 @@ a.link-btn { text-decoration: underline; }
         <button type="button" data-scope="all" aria-pressed="false">Everything</button>
       </div>
       <pre class="cmd" id="dl-cmd" aria-label="Hugging Face download command"></pre>
-      <div class="dl-foot"><button class="link-btn" id="dl-copy" type="button">Copy command</button><a class="link-btn" href="https://huggingface.co/datasets/NickDST/EMBER-data" target="_blank" rel="noopener">Browse on Hugging Face</a></div>
+      <div class="dl-foot"><button class="link-btn" id="dl-copy" type="button">Copy command</button><a class="link-btn" href="https://huggingface.co/datasets/NickDST/EMBER-data/tree/main/ember_contextualized_representations" target="_blank" rel="noopener">Browse on Hugging Face</a></div>
     </div>
   </div>
 
@@ -338,7 +344,7 @@ a.link-btn { text-decoration: underline; }
       <div class="dl" id="gi-dl" hidden>
         <pre class="cmd" id="gi-dl-cmd" aria-label="Hugging Face download command"></pre>
         <p class="hint">The full map of all 16,408 genes: one Parquet file, 1.6 GB.</p>
-        <div class="dl-foot"><button class="link-btn" id="gi-dl-copy" type="button">Copy command</button><a class="link-btn" href="https://huggingface.co/datasets/NickDST/EMBER-data" target="_blank" rel="noopener">Browse on Hugging Face</a></div>
+        <div class="dl-foot"><button class="link-btn" id="gi-dl-copy" type="button">Copy command</button><a class="link-btn" href="https://huggingface.co/datasets/NickDST/EMBER-data/blob/main/genetic_interactions/HAP1_predicted_gi.parquet" target="_blank" rel="noopener">Browse on Hugging Face</a></div>
       </div>
       <div class="search" style="margin-top:14px">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -630,16 +636,17 @@ function describe() {
   updatePinned();
 }
 /* ---------- download from Hugging Face ----------
-   One pickle per context at <HF.dir>/<tissue>/<cell type>.pkl, names as in the source data with anything
-   other than letters, digits and hyphens turned into underscores. Change here if the repository layout changes. */
-const HF = { repo: 'NickDST/EMBER-data', dir: 'contextualized_representations', local: 'EMBER-data',
-  gi: 'genetic_interactions/residual_gi_map_symmetric_signed.parquet' };   // placeholder path: the map is not on Hugging Face yet
+   One pickle per context at <HF.dir>/<tissue>/<cell type>/ember.pkl, names as in the source data with anything
+   other than letters, digits and hyphens turned into underscores (all 93 contexts checked against the
+   repository's index.csv). Change here if the repository layout changes. */
+const HF = { repo: 'NickDST/EMBER-data', dir: 'ember_contextualized_representations', local: 'EMBER-data',
+  gi: 'genetic_interactions/HAP1_predicted_gi.parquet' };
 const hfName = s => s.replace(/[^A-Za-z0-9-]+/g, '_').replace(/^_+|_+$/g, '');
 let dlScope = 'context';
 function dlCommand() {
   if (!current) return '';
   const tissue = hfName(tissues[ti].id.replace(/-/g, ' ')), base = 'hf download ' + HF.repo + ' ', tail = ' --repo-type dataset --local-dir ' + HF.local;
-  if (dlScope === 'context') return base + HF.dir + '/' + tissue + '/' + hfName(current.cell) + '.pkl' + tail;
+  if (dlScope === 'context') return base + HF.dir + '/' + tissue + '/' + hfName(current.cell) + '/ember.pkl' + tail;
   return base + '--include "' + HF.dir + '/' + (dlScope === 'tissue' ? tissue + '/' : '') + '*"' + tail;
 }
 function showCommand(box, text) {                 // one span per argument, so a line never breaks inside a flag
