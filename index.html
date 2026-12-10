@@ -88,7 +88,7 @@ a { color: inherit; }
 .landing h1 { font: 700 clamp(34px, 3.7vw, 58px)/1.06 var(--font-display); letter-spacing: -0.025em; max-width: 17ch; }
 .landing h1 span { color: var(--ember); }
 .landing p b { font-weight: 500; color: var(--text); }
-.landing p { color: var(--text-2); font-size: 18px; max-width: 34ch; }
+.landing p { color: var(--text-2); font-size: 18px; max-width: 42ch; text-wrap: pretty; }
 .btn { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; background: var(--text); color: #fff; border: 0; border-radius: 8px; padding: 14px 28px; font: 500 16px/1 var(--font-body); cursor: pointer; transition: all .18s ease; }
 .btn:hover { background: #333; }
 .btn:hover svg { transform: translateX(3px); }
@@ -147,6 +147,12 @@ a { color: inherit; }
 .paths .note { padding: 0 10px; }
 .paths.short .path:nth-child(n+9) { display: none; }
 .hint { font-size: 12px; color: var(--text-3); }
+/* A small "?" next to a heading; its explanation opens on hover, on keyboard focus, or on a tap. */
+.info { flex: none; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--text-3); font: 500 11px/1 var(--font-body); padding: 0; cursor: help; transition: color .15s ease, border-color .15s ease; }
+.info:hover, .info:focus-visible, .info[aria-expanded="true"] { color: var(--text); border-color: var(--text-3); }
+.help { position: fixed; left: 0; top: 0; width: 320px; max-width: calc(100vw - 24px); z-index: 7; background: var(--text); color: rgba(255,255,255,.78); border-radius: 10px; padding: 16px 18px; font-size: 12.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow-float); opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility .15s; pointer-events: none; }
+.help b { color: #fff; font-weight: 500; }
+.help.open { opacity: 1; visibility: visible; }
 .more { align-self: flex-start; margin: 4px 10px 0; }
 .sample { font-size: 13px; line-height: 1.5; color: var(--text-3); margin-top: 4px; }
 #sample { min-height: 4.5em; }                      /* always three lines tall */
@@ -246,12 +252,10 @@ a.link-btn { text-decoration: underline; }
 <section class="landing" id="landing">
   <div class="overline">Contextualized Gene Atlas</div>
   <h1><span>EMBER:</span><br>Contextualized functional gene representations</h1>
-  <p>Explore the <b>latent space</b> of <b>20K genes</b> across <b>tissues and cell types</b>.</p>
+  <p>Explore the <b>latent space</b> of <b>20K genes</b> across <b>tissues and cell types</b>. Predictors trained on these representations can <b>generalize to perturbations and contexts</b> not seen in training.</p>
   <button class="btn" id="go" type="button" disabled>Explore
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </button>
-  <p class="claim">Predictors trained on these representations can generalize to perturbations and contexts not seen in training.</p>
-  <p class="byline">Nicholas Ho <i>&middot;</i> Eric Xing <i>&middot;</i> Jian Ma</p>
 </section>
 
 <aside class="panel" id="panel" aria-label="Context">
@@ -292,7 +296,7 @@ a.link-btn { text-decoration: underline; }
   </div>
 
   <div class="field">
-    <div class="overline">Genes that change most here</div>
+    <div class="field-head"><div class="overline">Genes that change most here</div><button class="info" id="movers-info" type="button" aria-label="How these genes are chosen" aria-expanded="false" aria-controls="movers-help">?</button></div>
     <div class="chips" id="movers"></div>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -314,7 +318,7 @@ a.link-btn { text-decoration: underline; }
   <span class="legend" aria-hidden="true">Detected in few cells
     <i id="lg0" style="width:5px;height:5px"></i><i id="lg1" style="width:7px;height:7px"></i><i id="lg2" style="width:9px;height:9px"></i><i id="lg3" style="width:11px;height:11px"></i>
   many</span>
-  <span class="hint">Drag to pan &middot; scroll to zoom &middot; click a gene to follow it</span>
+  <span class="hint" id="atlas-hint">Drag to pan &middot; scroll to zoom &middot; click a gene to follow it</span>
   <div class="zoom">
     <button type="button" id="z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button type="button" id="z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
@@ -379,6 +383,9 @@ a.link-btn { text-decoration: underline; }
 </section>
 
 <div class="tip" id="tip"><b></b><span></span></div>
+<div class="help" id="movers-help" role="tooltip">
+  <p>These genes differ most from their <b>usual position</b>, the average over all contexts. Select one: the dashed line runs from that average (open circle) to its position here.</p>
+</div>
 <div class="error" id="error" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -573,16 +580,19 @@ function drawHighlight() {                        // genes of the selected pathw
   }
 }
 function drawPinned() {
+  let hint = 'none';
   for (const [i, strong] of [[hover, false], [pinned, true]]) {
     if (i < 0 || (!strong && i === pinned)) continue;
     const on = ta[i] > .5, X = sx(on ? px[i] : gx[i]), Y = sy(on ? py[i] : gy[i]);
     if (strong) {
-      const RX = sx(refX[i]), RY = sy(refY[i]);
-      if (on && Math.hypot(RX - X, RY - Y) > 9) { ctx.strokeStyle = '#0F0E0C'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(RX, RY); ctx.lineTo(X, Y); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(RX, RY, 3.5, 0, 6.2832); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); }
+      const RX = sx(refX[i]), RY = sy(refY[i]), far = Math.hypot(RX - X, RY - Y) > 9;
+      if (on) hint = far ? 'line' : 'near';
+      if (on && far) { ctx.strokeStyle = '#0F0E0C'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(RX, RY); ctx.lineTo(X, Y); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(RX, RY, 3.5, 0, 6.2832); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); }
       ctx.beginPath(); ctx.arc(X, Y, 7, 0, 6.2832); ctx.fillStyle = on ? pal.dots[2] : '#fff'; ctx.fill(); ctx.strokeStyle = '#0F0E0C'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.font = '500 13px "Geist Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.strokeText(names[i], X + 13, Y); ctx.fillStyle = '#0F0E0C'; ctx.fillText(names[i], X + 13, Y);
     } else { ctx.beginPath(); ctx.arc(X, Y, 5.5, 0, 6.2832); ctx.strokeStyle = '#0F0E0C'; ctx.lineWidth = 1.25; ctx.stroke(); }
   }
+  setHint(hint);
 }
 
 /* ---------- context selection ---------- */
@@ -671,10 +681,27 @@ $('dl-copy').addEventListener('click', () => copyCommand(dlCommand(), $('dl-cmd'
 function chip(i) { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i === pinned ? ' on' : ''); b.textContent = names[i]; b.addEventListener('click', () => pin(i === pinned ? -1 : i)); return b; }
 function pin(i) { pinned = i; document.querySelectorAll('#movers .chip, #suggest .chip').forEach(c => c.classList.toggle('on', c.textContent === names[i])); updatePinned(); requestDraw(); }
 function updatePinned() {
-  $('pinned').classList.toggle('show', pinned >= 0); if (pinned < 0) return;
+  $('pinned').classList.toggle('show', pinned >= 0); if (pinned < 0) { setHint('none'); return; }
   $('pinned-name').textContent = names[pinned];
   $('pinned-state').textContent = current && ta[pinned] < .5 ? '(not expressed here)' : '';
 }
+/* The line under the map says what the dashed line is while a gene is followed. */
+const HINT = $('atlas-hint').textContent, HINTS = { none: HINT,
+  line: 'Dashed line: from the gene\u2019s usual position (its average over all contexts) to its position here',
+  near: 'This gene sits close to its usual position on the map (its average over all contexts)' };
+let hintState = 'none';
+function setHint(k) { if (k !== hintState) { hintState = k; $('atlas-hint').textContent = HINTS[k]; } }
+{ const b = $('movers-info'), h = $('movers-help'); let over = false, lock = false;       // open while hovered or focused; a click or tap keeps it open
+  const place = () => { const r = b.getBoundingClientRect(), q = $('panel').getBoundingClientRect(), W = innerWidth, H = innerHeight, hh = h.offsetHeight, hw = h.offsetWidth;
+    const beside = q.right + 12 + hw <= W - 12;
+    h.style.left = Math.round(beside ? q.right + 12 : Math.max(12, Math.min(W - hw - 12, r.right - hw))) + 'px';
+    h.style.top = Math.round(Math.max(12, beside ? Math.min(r.top - 16, H - hh - 12) : r.top - hh - 10)) + 'px'; };
+  const set = () => { const on = over || lock; if (on) place(); h.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+  b.addEventListener('mouseenter', () => { over = true; set(); }); b.addEventListener('mouseleave', () => { over = false; set(); });
+  b.addEventListener('focus', () => { over = b.matches(':focus-visible'); set(); }); b.addEventListener('blur', () => { over = false; set(); });
+  b.addEventListener('click', e => { e.stopPropagation(); lock = !lock; set(); });
+  document.addEventListener('click', () => { lock = false; set(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { lock = over = false; set(); } });
+  addEventListener('resize', () => { if (h.classList.contains('open')) place(); }); }
 
 /* ---------- mode ---------- */
 function enter() {
