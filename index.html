@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMBER Gene Atlas</title>
-<meta name="description" content="EMBER Gene Atlas: explore the latent space of 20K human genes across tissues and cell types, and the EMBER-predicted genetic interaction map for HAP1 cells.">
+<title>EMBER Gene Portal</title>
+<meta name="description" content="EMBER Gene Portal: explore the latent space of 20K human genes across tissues and cell types, and the EMBER-predicted genetic interaction map for HAP1 cells.">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -236,9 +236,9 @@ a.link-btn { text-decoration: underline; }
 <canvas id="map" aria-label="Map of gene embeddings"></canvas>
 
 <header class="nav">
-  <button class="brand" id="home" type="button" aria-label="EMBER Gene Atlas, back to start">
+  <button class="brand" id="home" type="button" aria-label="EMBER Gene Portal, back to start">
     <svg viewBox="0 0 155 155" fill="none" aria-hidden="true"><path opacity=".9" d="M6.78 112.65C-.45 95.74-8.06 54.48 19.3 24.69 46.67-5.11 83.67-1.83 98.74 3.54c12.9 3.06 41.46 18.68 52.53 56.71 11.06 38.03-11.76 63.06-23.54 73.55-11.4 7.36-39.42 25.79-68.43 18.9-29.01-6.88-47.1-29.57-52.52-40.05Z" fill="#FDEDE1"/><path d="M135.84 57.09c4.24 14.72 6.39 49.44-18.93 70.55-25.32 21.1-55.25 13.95-67.05 7.74-10.24-4.06-32.06-20.31-37.35-52.8C7.22 50.09 28.36 32.34 39.02 25.17c10.05-4.65 34.78-16.37 57.82-7.23 23.05 9.15 35.6 29.91 39 39.15Z" fill="#FDD9BC"/><path d="M119.2 63.23c3.11 10.42 4.76 34.97-13.58 49.82-18.34 14.84-40.1 9.7-48.69 5.27-7.45-2.9-23.33-14.45-27.25-37.43-3.92-22.98 11.39-35.47 19.12-40.5 7.29-3.26 25.22-11.47 41.98-4.94 16.76 6.53 25.93 21.24 28.42 27.78Z" fill="#FDB882"/><path d="M54.55 96.82c-3.95-5.58-9.79-20.09-1.58-33.54 8.21-13.45 22.44-15.58 28.53-14.97 5.1-.04 17.03 3.14 23.94 16.15 6.92 13.02.09 24.3-3.61 29.23-3.79 3.74-13.06 13.06-24.53 13.14-11.47.08-19.95-6.64-22.75-10.01Z" fill="#F77D1E"/></svg>
-    <span>EMBER</span><em>Gene Atlas</em>
+    <span>EMBER</span><em>Gene Portal</em>
   </button>
   <nav class="nav-links">
     <a class="nav-link" href="https://doi.org/10.64898/2026.10.28.762655">Paper</a>
@@ -253,7 +253,7 @@ a.link-btn { text-decoration: underline; }
 </div>
 
 <section class="landing" id="landing">
-  <div class="overline">Contextualized Gene Atlas</div>
+  <div class="overline">Contextualized Gene Portal</div>
   <h1><span>EMBER:</span><br>Contextualized functional gene representations</h1>
   <p>Explore the <b>latent space</b> of <b>20K genes</b> across <b>tissues and cell types</b>. These representations help predictors <b>generalize to perturbations and contexts</b> not seen in training.</p>
   <button class="btn" id="go" type="button" disabled>Explore
@@ -388,6 +388,7 @@ a.link-btn { text-decoration: underline; }
 <div class="tip" id="tip"><b></b><span></span></div>
 <div class="help" id="movers-help" role="tooltip">
   <p>These genes differ most from their <b>usual position</b>, the average over all contexts. Select one: the dashed line runs from that average (open circle) to its position here.</p>
+  <p>The ranking is <b>adjusted per gene</b> (each against its own shifts in other contexts) and uses the full embedding, so line length on the map is not the rank. Other genes may show longer lines.</p>
 </div>
 <div class="error" id="error" hidden></div>
 

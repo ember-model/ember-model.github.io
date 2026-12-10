@@ -1,4 +1,4 @@
-# EMBER Gene Atlas
+# EMBER Gene Portal
 
 The source of <https://ember-model.github.io>: an interactive view of EMBER's contextualized gene embeddings
 across tissues and cell types, and of the EMBER-predicted genetic interaction map for HAP1 cells.
